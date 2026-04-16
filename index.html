@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أزياء وائل مشهور | Wael Mashhour Fashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #e94560;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        /* شريط التنقل (Navbar) */
+        nav {
+            background-color: var(--card-bg);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        /* قسم البانر (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(26, 26, 46, 0.8), rgba(26, 26, 46, 0.8)), url('https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1350&q=80') center/cover;
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        /* نظام الفلترة */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* شبكة المنتجات */
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto 50px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* تصميم كارت المنتج الاحترافي */
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .product-img-wrapper {
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+        }
+
+        .product-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            display: block;
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .buy-btn:hover {
+            background: var(--secondary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">THE <span>top</span></a>
+    </nav>
+
+    <div class="hero">
+        <h1>تشكيلة الموسم الجديد</h1>
+        <p>اكتشف أحدث الموديلات التي تناسب ذوقك</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="filters" id="filter-container">
+            <button class="filter-btn active" onclick="filterProducts('الكل')">الكل</button>
+            <button class="filter-btn" onclick="filterProducts('رجالي')">رجالي</button>
+            <button class="filter-btn" onclick="filterProducts('شبابي')">شبابي</button>
+            <button class="filter-btn" onclick="filterProducts('إكسسوارات')">إكسسوارات</button>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+            </div>
+
+    </div>
+
+    <script>
+        // قاعدة بيانات المنتجات (يمكنك إضافة مئات المنتجات هنا بسهولة)
+        const products = [
+            { id: 1, name: "قميص كاجوال كاروهات", price: 450, category: "شبابي", image: "https://images.unsplash.com/photo-1596755094514-f87e32f85e2c?auto=format&fit=crop&w=400&q=80", badge: "جديد" },
+            { id: 2, name: "بدلة رسمية كاملة", price: 2500, category: "رجالي", image: "https://images.unsplash.com/photo-1594938298596-70f56f916e46?auto=format&fit=crop&w=400&q=80", badge: "" },
+            { id: 3, name: "تيشيرت أوفر سايز أسود", price: 350, category: "شبابي", image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=400&q=80", badge: "الأكثر مبيعاً" },
+            { id: 4, name: "بنطلون جينز أزرق فاتح", price: 600, category: "شبابي", image: "https://images.unsplash.com/photo-1542272604-7802102146f6?auto=format&fit=crop&w=400&q=80", badge: "خصم 15%" },
+            { id: 5, name: "ساعة يد جلد كلاسيك", price: 850, category: "إكسسوارات", image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=400&q=80", badge: "" },
+            { id: 6, name: "جاكيت جلد طبيعي", price: 1800, category: "رجالي", image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=400&q=80", badge: "قطعة مميزة" },
+            { id: 7, name: "حذاء رياضي أبيض", price: 900, category: "شبابي", image: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=400&q=80", badge: "" },
+            { id: 8, name: "نظارة شمسية سوداء", price: 300, category: "إكسسوارات", image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=400&q=80", badge: "جديد" }
+        ];
+
+        const productGrid = document.getElementById('product-grid');
+
+        // دالة لعرض المنتجات
+        function displayProducts(items) {
+            productGrid.innerHTML = ""; // تفريغ الحاوية أولاً
+            
+            items.forEach(product => {
+                // التحقق من وجود شارة (Badge)
+                const badgeHTML = product.badge ? `<div class="badge">${product.badge}</div>` : '';
+
+                const cardHTML = `
+                    <div class="product-card">
+                        ${badgeHTML}
+                        <div class="product-img-wrapper">
+                            <img src="${product.image}" alt="${product.name}">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title">${product.name}</h3>
+                            <div class="product-price">${product.price} ج.م</div>
+                            <button class="buy-btn" onclick="orderProduct('${product.name}', ${product.price})">اطلب الآن عبر واتساب</button>
+                        </div>
+                    </div>
+                `;
+                productGrid.innerHTML += cardHTML;
+            });
+        }
+
+        // دالة الفلترة
+        function filterProducts(category) {
+            // تحديث شكل الأزرار
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // فلترة المصفوفة
+            if (category === 'الكل') {
+                displayProducts(products);
+            } else {
+                const filtered = products.filter(product => product.category === category);
+                displayProducts(filtered);
+            }
+        }
+
+        // دالة إرسال الطلب للواتساب
+        function orderProduct(name, price) {
+            const phoneNumber = "201005175096"; // ضع رقمك هنا
+            const message = encodeURIComponent(`مرحباً، أود طلب: ${name} بسعر ${price} ج.م.`);
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        // عرض كل المنتجات عند تحميل الصفحة
+        window.onload = () => {
+            displayProducts(products);
+        };
+    </script>
+</body>
+</html>
